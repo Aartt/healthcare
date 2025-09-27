@@ -1,0 +1,63 @@
+/* Base Styles */
+* { box-sizing:border-box; margin:0; padding:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+html, body { height:100%; transition: background 0.4s, color 0.4s; }
+body.dark { background: #46403d; color: #e0e0e0; }
+body.light { background: #f6fbff; color: #0b2545; }
+
+.container-wrapper { display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; width:100%; padding:20px; gap:30px; }
+
+.page-heading { font-size:2rem; font-weight:bold; display:flex; justify-content:center; align-items:center; gap:10px; color:inherit; }
+.page-heading img { width:32px; height:32px; }
+
+.container { width:100%; max-width:720px; padding:30px; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.15); display:flex; flex-direction:column; gap:16px; background: rgba(255, 255, 255, 0.15); transition: background 0.4s, color 0.4s; }
+body.light .container { background:#ffffff; color:#0b2545; }
+
+h1 { font-size:1.8rem; text-align:center; margin-bottom:8px; }
+.small { font-size:0.95rem; color: #f0f0f0; text-align:center; margin-bottom:16px; }
+
+textarea { width:100%; min-height:80px; padding:12px; border-radius:10px; border:1px solid #ccc; font-size:1rem; resize:vertical; transition: all 0.3s; }
+body.dark textarea { background:#2a2a2a; color:#e0e0e0; border:1px solid #444; }
+body.light textarea { background:#fefefe; color:#0b2545; border:1px solid #ccc; }
+
+input[type="checkbox"], input[type="radio"] { accent-color:#0b61d1; width:18px; height:18px; cursor:pointer; }
+.symptom-checkboxes, .radios { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+.symptom-checkboxes label, .radios label { display:flex; align-items:center; gap:6px; font-weight:500; cursor:pointer; }
+
+button { padding:12px 22px; border:none; border-radius:10px; cursor:pointer; font-weight:600; font-size:1rem; background:#0b61d1; color:#fff; transition: all 0.3s ease; box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+button:hover { transform:translateY(-2px); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+button:active { transform:translateY(0); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+
+#themeToggle { position:fixed; top:20px; right:20px; padding:10px 14px; border:none; border-radius:12px; cursor:pointer; font-size:1.2rem; background:#ccc; color:#333; transition: background 0.3s, color 0.3s; }
+
+/* Result Cards */
+.card { padding:18px; border-radius:12px; border:1px solid #ccc; box-shadow:0 6px 20px rgba(0,0,0,0.1); background: rgba(255, 255, 255, 0.2); transition: transform 0.3s, opacity 0.3s; margin-bottom:10px; }
+.card:hover { transform:translateY(-3px); }
+.card.mild { border-left:5px solid #28a745; }
+.card.moderate { border-left:5px solid #ffc107; }
+.card.severe { border-left:6px solid #dc3545; box-shadow:0 6px 20px rgba(220,53,69,0.3); animation: shake 0.3s; }
+
+@keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-3px); } 100% { transform: translateX(0); } }
+@keyframes fadeUp { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+.card { animation: fadeUp 0.5s forwards; }
+
+/* History Modal */
+#historyModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+#historyContent { background:#fff; max-width:600px; width:90%; padding:20px; border-radius:12px; max-height:80vh; overflow-y:auto; position:relative; color: #000; }
+#historyContent h2 { text-align:center; margin-bottom:12px; color: #000; }
+#closeHistory { position:absolute; top:10px; right:10px; cursor:pointer; background:#dc3545; color:#fff; border:none; padding:6px 10px; border-radius:6px; }
+.history-item { padding:12px; border-radius:10px; border-left:5px solid #0b61d1; margin-bottom:10px; background:#f0f0f0; color:#000; }
+.history-item.mild { border-left:5px solid #28a745; }
+.history-item.moderate { border-left:5px solid #ffc107; }
+.history-item.severe { border-left:5px solid #dc3545; }
+
+#clearHistory { background:#dc3545; margin-top:10px; }
+
+footer { font-size:0.85rem; color:#f0f0f0; text-align:center; margin-top:16px; }
+
+/* Responsive */
+@media(max-width:600px){
+  .container{padding:20px;} 
+  h1{font-size:1.5rem;} 
+  .page-heading{font-size:1.5rem;} 
+  button{width:100%;}
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare - Symptom Severity Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="themeToggle">🌙</button>
+
+<div class="container-wrapper">
+  <div class="page-heading">
+    <img src="https://cdn-icons-png.flaticon.com/128/2002/2002571.png" alt="Stethoscope Icon">
+    Healthcare
+  </div>
+
+  <div class="container" id="mainContainer">
+    <h1>Symptom Severity Checker</h1>
+    <p class="small">Enter your symptoms, tick common ones, select severity, and get suggestions.</p>
+
+    <label>Common Symptoms:</label>
+    <div class="symptom-checkboxes">
+      <label><input type="checkbox" value="Fever"> Fever</label>
+      <label><input type="checkbox" value="Cough"> Cough</label>
+      <label><input type="checkbox" value="Headache"> Headache</label>
+      <label><input type="checkbox" value="Fatigue"> Fatigue</label>
+      <label><input type="checkbox" value="Sore throat"> Sore throat</label>
+    </div>
+
+    <label for="symptoms">Other symptoms (optional):</label>
+    <textarea id="symptoms" placeholder="e.g., nausea, dizziness"></textarea>
+
+    <label>How severe are your symptoms?</label>
+    <div class="radios" role="radiogroup" aria-label="Severity">
+      <label><input type="radio" name="severity" value="Mild" checked> Mild</label>
+      <label><input type="radio" name="severity" value="Moderate"> Moderate</label>
+      <label><input type="radio" name="severity" value="Severe"> Severe</label>
+    </div>
+
+    <button id="submitBtn">Get Suggestion</button>
+    <button id="viewHistoryBtn">View History</button>
+
+    <div id="result"></div>
+
+    <footer>
+      <strong>Disclaimer:</strong> Guidance only; not medical advice. Consult a healthcare professional if symptoms are serious.
+    </footer>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div id="historyModal">
+  <div id="historyContent">
+    <button id="closeHistory">X</button>
+    <h2>Symptoms History</h2>
+    <div id="historyList"></div>
+    <button id="clearHistory">Clear History</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
